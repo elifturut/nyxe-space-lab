@@ -1,0 +1,53 @@
+NYXE LAB — İnteraktif Uzay Bilimleri Simülasyon Platformu
+Copyright (c) 2026 Elif Turut. Tüm hakları saklıdır. / All rights reserved.
+
+Bu yazılım ve eşlik eden belgeler Elif Turut'un mülkiyetindedir. Yazılı izin olmadan
+çoğaltılamaz, dağıtılamaz veya değiştirilemez.
+
+Üçüncü taraf bileşenler kendi lisanslarına tabidir:
+- Nütasyon (IAU 2000A/2000B), CIO yer belirleyicisi s, ekinoks denklemi tamamlayıcı terimleri,
+  Fairhead–Bretagnon TDB−TT serisi ve FK4/FK5 sabitleri: ERFA (BSD-3-Clause, Copyright NumFOCUS
+  Foundation), IAU SOFA kütüphanesinden türetilmiştir. src/packages/core-astro/data/ altındaki tablolar
+  scripts/extract-erfa.mjs ile ERFA kaynak kodundan otomatik üretilmiştir.
+- Analitik efemerisler epv00, plan94, moon98 ve eraAb/eraLd algoritmaları: ERFA (BSD-3-Clause), aynı şekilde otomatik çıkarılmıştır.
+- Dünya yönelim parametreleri: IERS EOP 20 C04 (IERS Earth Orientation Center, Paris Gözlemevi).
+- Gezegen dönüş modelleri ve yarıçaplar: NAIF genel çekirdeği pck00011.tpc (IAU WGCCRE 2015, Archinal ve ark. 2018);
+  src/packages/core-astro/data/pck.ts, scripts/extract-pck.mjs ile üretilmiştir.
+- JPL DE440/DE440s efemerisleri uygulamaya dahil değildir; kullanıcı tarafından NAIF'ten indirilip tarayıcıda yerel olarak okunur.
+  tests/golden/horizons.json: JPL Horizons sistemi (NASA/JPL Solar System Dynamics) çıktısıdır.
+- TLE anlık görüntüsü: CelesTrak GP verisi (kaynak: 18./19. Uzay Savunma Filosu, space-track.org).
+- satellite.js (SGP4/SDP4, Vallado ve ark. 2006 uygulamasının portu): MIT lisansı.
+- public/data/stars-hip-v7.json: Hipparcos yeni indirgeme (van Leeuwen 2007) ve Hipparcos Ana Kataloğu (ESA 1997, ESA SP-1200),
+  Yale Parlak Yıldız Kataloğu 5. baskı (Hoffleit & Warren 1991); NASA HEASARC üzerinden. Yıldız adları: IAU Yıldız Adları Kataloğu
+  (IAU WGSN, IAU-CSN; Creative Commons Atıf — kaynak: IAU Working Group on Star Names).
+- public/data/dso.json: Messier kataloğu (HEASARC; Hirshfeld & Sinnott) ve NGC 2000.0 (Sinnott 1988, Sky Publishing; HEASARC).
+- src/packages/core-astro/data/constellations.ts: IAU takımyıldız sınırları (Davenhall & Leggett 1989, CDS VI/49; komşuluk
+  verisi B. J. Gray), Roman (1987, CDS VI/42) tanımlama tablosu, IAU takımyıldız adları (CDS listesi, astropy
+  constellation_names.dat, BSD-3).
+- Uzun dönem presesyon, iki parçalı JD ve yıldız uzay hareketi algoritmaları: ERFA (BSD-3).
+- src/packages/core-optics/data/materials.ts: refractiveindex.info veritabanı (M. N. Polyanskiy, CC0 1.0); kaynakları: SCHOTT Zemax
+  kataloğu 2017-01-20b ve SCHOTT veri sayfaları, OHARA Zemax kataloğu 2017-11-30, I. H. Malitson (1963, 1965), M. J. Dodge (1984),
+  A. D. Rakić (1995), P. B. Johnson & R. W. Christy (1972). SCHOTT, OHARA, BOROFLOAT ve ZERODUR üreticilerinin ticari markalarıdır.
+- Teleskop Atölyesi göz merceği görünümündeki Satürn halka yarıçapları: NASA Saturnian Rings Fact Sheet (yaklaşık değerler);
+  gezegen yarıçapları NAIF pck00011. Gök cisimleri şematik çizilir; dokular kullanılmaz.
+- src/packages/telescope-lab/data/instruments.ts: Wikidata (CC0 1.0) — çap (P2386), odak uzaklığı (P2151), başlangıç (P571);
+  her kayıt QID ve revizyon numarasıyla, scripts/fetch-instruments.mjs ile otomatik çekilir.
+- Salma çizgisi dalga boyları: NIST Atomic Spectra Database; Güneş sabiti 1361 W/m² (Kopp & Lean 2011); Magnus çiğ noktası
+  sabitleri (Sonntag 1990); TPOINT terimleri (P. T. Wallace, TPOINT kılavuzu); paralaktik açı (Meeus, Astronomical Algorithms).
+- Görüntüleme (M7): Johnson V sıfır noktası (Bessell, Castelli & Plez 1998, A&A 333, 231; Bessell 1990, PASP 102, 1181),
+  CCD denklemi (Howell 2006), foton transfer (Janesick 2007), EMCCD aşırı gürültü (Robbins & Hadwen 2003), drizzle (Fruchter &
+  Hook 2002), Sérsic b_n (Ciotti & Bertin 1999), B−V → sıcaklık (Ballesteros 2012), FITS Standard 4.0. Sensör sınıfları temsilidir.
+- Çok dalga boyu (M8): Ruze (1966); Thompson, Moran & Swenson (2017); Högbom (1974); IAU 1985 R₀/Θ₀ (Kerr & Lynden-Bell 1986);
+  Lorimer & Kramer (2005); Ostro (1993); Fixsen (2009); Planck 2018 dipolü; EHT (2019) Paper I; Gottesman & Fenimore (1989); PDG
+  (Highland, X₀/E_c); Snodgrass & Ulrich (1990); Landi Degl'Innocenti & Landolfi (2004); Maggiore (2008); Cutler & Flanagan (1994);
+  Kimble vd. (2001); Hellings & Downs (1983); IceCube line-fit (NIM A 736, 2014). Site koordinatları yaklaşık değerlerdir.
+- Fizik çekirdeği (M9): Yoshida (1990); Makino & Aarseth (1992); Barnes & Hut (1986); Chenciner & Montgomery (2000); Aarseth,
+  Hénon & Wielen (1974); Toomre & Toomre (1972); Curtis (2014); Szebehely (1967); Hairer, Nørsett & Wanner (DOPRI5); Will (2014);
+  IAU 2015 B3 / IERS 2010 sabitleri; IAU 2009 gezegen kütle oranları; Bartelmann (1996) NFW; Paczyński (1986); Chandrasekhar (1939);
+  Clayton (1968).
+- Planlama ve görevler (M10): gözlemevi siteleri Wikidata (CC0; QID ve revizyon kaydıyla); Krisciunas & Schaefer (1991, PASP 103,
+  1033) ay ışığı; Garstang (1989) nL ↔ kadir/″²; Kasten & Young (1989) hava kütlesi; Bortle (2001, Sky & Telescope 101(2), 126);
+  Kovács, Zucker & Mazeh (2002) BLS; Lomb (1976), Scargle (1982), Zechmeister & Kürster (2009) periyodogram; Benedict vd. (2007)
+  Cepheid P–L; Heintz (1978) Thiele–Innes; Alard & Lupton (1998) fark görüntüleme. Görev verileri sentetik, dedektör değerleri temsilidir.
+- tests/golden/wcs.json, healpix.json, stars.json: astropy (BSD-3; WCSLIB, LGPL-3) ve astropy-healpix (BSD-3) çıktıları.
+- three.js, React, KaTeX, lucide-react, Tailwind CSS: MIT lisansı.
